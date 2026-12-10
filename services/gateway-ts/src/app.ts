@@ -1,4 +1,5 @@
 import express from 'express'
+import { SERVICE_NAME, SERVICE_VERSION } from './version'
 
 export const SERVICES = [
   { name: 'catalog-go', port: 3001 },
@@ -17,6 +18,11 @@ export function createApp(): express.Express {
 
   app.get('/services', (_req, res) => {
     res.json({ services: SERVICES })
+  })
+
+  // Identifies the responding service and version: { service, version }.
+  app.get('/version', (_req, res) => {
+    res.json({ service: SERVICE_NAME, version: SERVICE_VERSION })
   })
 
   return app

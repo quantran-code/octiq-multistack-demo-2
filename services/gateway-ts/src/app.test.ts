@@ -14,4 +14,12 @@ describe('gateway', () => {
     expect(res.status).toBe(200)
     expect(res.body.services).toEqual(SERVICES)
   })
+
+  it('reports its service name and version', async () => {
+    const res = await request(createApp()).get('/version')
+    expect(res.status).toBe(200)
+    expect(res.body.service).toBe('gateway-ts')
+    expect(typeof res.body.version).toBe('string')
+    expect(res.body.version.length).toBeGreaterThan(0)
+  })
 })
